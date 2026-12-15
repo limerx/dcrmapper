@@ -1,0 +1,23 @@
+*.exe
+dcrmapper
+
+# Testing, profiling, and benchmarking artifacts
+cov.out
+*cpu.out
+*mem.out
+
+# Go 1.18 workspace
+go.work
+go.work.sum
+
+# Runtime data and logs (may contain node IPs, local paths, or crawl state)
+*.log
+nodes.json
+history.json
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+config.local.*

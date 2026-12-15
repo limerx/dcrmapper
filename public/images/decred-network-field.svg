@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="base" x1="160" y1="70" x2="1740" y2="1030" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#091440"/>
+      <stop offset=".52" stop-color="#0a1a46"/>
+      <stop offset="1" stop-color="#06102e"/>
+    </linearGradient>
+    <radialGradient id="tealGlow" cx="0" cy="0" r="1" gradientTransform="matrix(640 0 0 470 250 260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2ED6A1" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2ED6A1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="copperGlow" cx="0" cy="0" r="1" gradientTransform="matrix(560 0 0 440 1710 870)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2970FF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2970FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#92b2cf" stroke-opacity=".045"/>
+      <circle cx="0" cy="0" r="1.2" fill="#2ED6A1" fill-opacity=".16"/>
+    </pattern>
+    <linearGradient id="trace" x1="140" y1="120" x2="1790" y2="970" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2ED6A1" stop-opacity=".30"/>
+      <stop offset=".5" stop-color="#70CBFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2970FF" stop-opacity=".30"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#tealGlow)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#copperGlow)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#grid)" d="M0 0h1920v1080H0z"/>
+
+  <g stroke="url(#trace)" stroke-width="1.4">
+    <path d="M0 220h170l66 66h115l58 58h128"/>
+    <path d="M0 260h132l66 66h108"/>
+    <path d="M0 824h176l68-68h128l58-58h122"/>
+    <path d="M1920 178h-176l-62 62h-128l-66 66h-116"/>
+    <path d="M1920 866h-140l-70-70h-126l-58-58h-126"/>
+    <path d="M170 0v126l66 66v90"/>
+    <path d="M1744 0v116l-62 62v100"/>
+    <path d="M184 1080V930l60-60v-86"/>
+    <path d="M1764 1080V924l-62-62v-92"/>
+  </g>
+
+  <g stroke="#79a2c5" stroke-opacity=".11">
+    <path d="M960 74v90M960 916v90M486 540h104M1330 540h104"/>
+    <path d="M625 205 690 270M1230 810l66 66M1293 205l-66 66M692 810l-66 66"/>
+    <path d="M400 370h98m-98 12h54M1422 694h98m-54 12h54M338 698h102m-42 12h42M1480 370h102m-102 12h48"/>
+  </g>
+  <g fill="#2ED6A1">
+    <circle cx="170" cy="220" r="3"/><circle cx="351" cy="286" r="3"/><circle cx="132" cy="326" r="2.5"/>
+    <circle cx="176" cy="824" r="3"/><circle cx="372" cy="756" r="2.5"/><circle cx="170" cy="126" r="2.5"/>
+    <circle cx="1744" cy="178" r="3"/><circle cx="1554" cy="240" r="2.5"/><circle cx="1780" cy="796" r="3"/>
+  </g>
+  <g fill="#2970FF">
+    <circle cx="244" cy="286" r="2.5"/><circle cx="430" cy="344" r="2"/><circle cx="244" cy="756" r="2.5"/>
+    <circle cx="1682" cy="240" r="2.5"/><circle cx="1558" cy="694" r="2.5"/><circle cx="1702" cy="862" r="3"/>
+  </g>
+
+  <g stroke="#a8bfd3" stroke-opacity=".08" stroke-width="1">
+    <path d="m94 90 84-48 84 48v96l-84 48-84-48z"/>
+    <path d="m1658 900 78-45 78 45v90l-78 45-78-45z"/>
+    <path d="m1740 90 54-31 54 31v62l-54 31-54-31z"/>
+    <path d="m72 894 62-36 62 36v72l-62 36-62-36z"/>
+  </g>
+</svg>

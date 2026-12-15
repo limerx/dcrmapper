@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" fill="none">
+  <defs>
+    <linearGradient id="pin" x1="12" y1="9" x2="50" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70CBFF"/>
+      <stop offset=".52" stop-color="#2970FF"/>
+      <stop offset="1" stop-color="#2970FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <ellipse cx="32" cy="65" rx="13" ry="3" fill="#091440" opacity=".55" filter="url(#shadow)"/>
+  <path d="M32 65C26 55 12 41 12 28a20 20 0 1 1 40 0c0 13-14 27-20 37Z" fill="#091440" stroke="url(#pin)" stroke-width="3"/>
+  <path d="M32 59C26 49 17 39 17 28a15 15 0 1 1 30 0c0 11-9 21-15 31Z" fill="url(#pin)" opacity=".22"/>
+  <circle cx="32" cy="28" r="9" fill="#091440" stroke="#70CBFF" stroke-width="2"/>
+  <circle cx="32" cy="28" r="4" fill="#70CBFF"/>
+  <circle cx="32" cy="28" r="1.5" fill="white"/>
+</svg>

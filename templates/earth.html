@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#060b13">
+    <title>Terre 3D — {{ .AppName }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #060b13;
+            --panel: rgba(8, 17, 29, .82);
+            --line: rgba(149, 176, 205, .18);
+            --text: #edf4fb;
+            --muted: #91a2b7;
+            --teal: #35d7b0;
+            --blue: #4a8dff;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); }
+        body { font-family: "Segoe UI", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+        #globe { position: absolute; inset: 0; background: #070d18 url("/public/images/decred-network-field.svg") center / cover no-repeat; }
+        #globe canvas { outline: none; }
+        .cesium-viewer, .cesium-widget, .cesium-widget canvas { background: transparent !important; }
+        .topbar {
+            position: absolute; z-index: 3; top: 20px; left: 22px; right: 22px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+            pointer-events: none;
+        }
+        .brand, .status {
+            border: 1px solid var(--line); border-radius: 15px; background: var(--panel);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .24); backdrop-filter: blur(16px);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; padding: 11px 15px; }
+        .mark {
+            display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px;
+            background: linear-gradient(145deg, #5ca3ff, var(--teal)); color: #06121c;
+            font-size: .75rem; font-weight: 850; letter-spacing: -.08em;
+            box-shadow: 0 0 26px rgba(53, 215, 176, .17);
+        }
+        .eyebrow { margin: 0 0 2px; color: var(--teal); font-size: .65rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+        h1 { margin: 0; font-size: 1rem; font-weight: 650; letter-spacing: -.025em; }
+        .subtitle { margin: 2px 0 0; color: var(--muted); font-size: .76rem; }
+        .status { padding: 11px 14px; color: var(--muted); font-size: .76rem; }
+        .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #e5b35d; vertical-align: 1px; }
+        .status.ready::before { background: var(--teal); box-shadow: 0 0 11px var(--teal); }
+        .top-actions { display: grid; justify-items: end; gap: 8px; }
+        .imagery-switch {
+            display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 12px;
+            background: var(--panel); box-shadow: 0 16px 48px rgba(0, 0, 0, .24); backdrop-filter: blur(16px);
+        }
+        .imagery-switch button {
+            width: auto; height: 32px; padding: 0 12px; border-radius: 8px;
+            color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .04em;
+        }
+        .imagery-switch button[aria-pressed="true"] { background: rgba(53, 215, 176, .13); color: var(--teal); }
+        .imagery-note { margin: 0; color: var(--muted); font-size: .66rem; text-align: right; }
+        .controls {
+            position: absolute; z-index: 3; top: 50%; right: 22px; display: grid; gap: 7px;
+            transform: translateY(-50%); padding: 6px; border: 1px solid var(--line); border-radius: 15px;
+            background: var(--panel); box-shadow: 0 16px 48px rgba(0, 0, 0, .25); backdrop-filter: blur(16px);
+        }
+        button {
+            width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 10px;
+            background: transparent; color: var(--text); font: inherit; font-size: 1.3rem; cursor: pointer;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+        button:hover { border-color: var(--line); background: rgba(80, 119, 161, .17); }
+        button:active { transform: translateY(1px); }
+        button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+        #home { color: var(--teal); font-size: 1.15rem; }
+        .hint {
+            position: absolute; z-index: 3; bottom: 26px; left: 50%; transform: translateX(-50%);
+            max-width: calc(100% - 32px); padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+            background: var(--panel); color: #c3d1e0; font-size: .74rem; text-align: center;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, .22); backdrop-filter: blur(15px); pointer-events: none;
+        }
+        .cesium-viewer .cesium-widget-credits {
+            right: auto !important; left: 16px !important; bottom: 8px !important;
+            padding: 4px 7px; border-radius: 7px; background: rgba(5, 10, 18, .64);
+        }
+        .cesium-viewer-bottom { right: 10px !important; bottom: 7px !important; }
+        @media (max-width: 600px) {
+            .topbar { top: 12px; left: 12px; right: 12px; align-items: flex-start; }
+            .brand { gap: 9px; padding: 9px 11px; }
+            .mark { width: 34px; height: 34px; border-radius: 10px; }
+            .eyebrow { font-size: .57rem; }
+            h1 { font-size: .9rem; }
+            .subtitle { max-width: 175px; font-size: .67rem; }
+            .status { max-width: 132px; padding: 9px 10px; font-size: .67rem; line-height: 1.35; }
+            .top-actions { gap: 6px; }
+            .imagery-switch { padding: 3px; }
+            .imagery-switch button { height: 30px; padding: 0 9px; font-size: .64rem; }
+            .imagery-note { max-width: 150px; font-size: .59rem; }
+            .controls { right: 12px; padding: 4px; }
+            button { width: 36px; height: 36px; }
+            .hint { bottom: 27px; padding: 8px 10px; font-size: .67rem; }
+            .cesium-viewer .cesium-widget-credits { max-width: 46%; font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="globe" role="img" aria-label="Globe terrestre interactif en trois dimensions"></div>
+    <header class="topbar">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">DCR</div>
+            <div>
+                <p class="eyebrow">Aperçu cartographique</p>
+                <h1>Terre en 3D</h1>
+                <p class="subtitle">Aperçu de la Terre seule · réseau non chargé</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <div id="status" class="status" role="status" aria-live="polite">Chargement du globe…</div>
+        </div>
+    </header>
+    <nav class="controls" aria-label="Commandes du globe">
+        <button id="zoom-in" type="button" title="Zoomer" aria-label="Zoomer">+</button>
+        <button id="zoom-out" type="button" title="Dézoomer" aria-label="Dézoomer">−</button>
+        <button id="home" type="button" title="Vue initiale" aria-label="Revenir à la vue initiale">⌂</button>
+    </nav>
+    <div class="hint">Glissez pour tourner · molette ou pincement pour zoomer</div>
+
+    <script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/";</script>
+    <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+    <script>
+        (async function () {
+            var status = document.getElementById("status");
+            var home = { longitude: 10, latitude: 22, height: 23500000 };
+            try {
+                var viewer = new Cesium.Viewer("globe", {
+                    animation: false,
+                    baseLayer: false,
+                    baseLayerPicker: false,
+                    fullscreenButton: false,
+                    geocoder: false,
+                    homeButton: false,
+                    infoBox: false,
+                    sceneModePicker: false,
+                    selectionIndicator: false,
+                    timeline: false,
+                    navigationHelpButton: false,
+                    terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+                    contextOptions: {
+                        webgl: { alpha: true, antialias: true, powerPreference: "high-performance" }
+                    }
+                });
+                viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2);
+                viewer.scene.backgroundColor = Cesium.Color.TRANSPARENT;
+                viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString("#07111d");
+                viewer.scene.globe.enableLighting = false;
+                viewer.scene.globe.showGroundAtmosphere = false;
+                viewer.scene.skyBox.show = false;
+                viewer.scene.sun.show = false;
+                viewer.scene.skyAtmosphere.show = false;
+                viewer.scene.fog.enabled = false;
+                viewer.scene.screenSpaceCameraController.minimumZoomDistance = 650;
+                viewer.scene.screenSpaceCameraController.maximumZoomDistance = 42000000;
+
+                var dayImagery = await Cesium.ArcGisMapServerImageryProvider.fromUrl(
+                    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+                );
+                var dayLayer = viewer.imageryLayers.addImageryProvider(dayImagery);
+                dayLayer.brightness = 0.92;
+                dayLayer.saturation = 0.82;
+                dayLayer.contrast = 1.05;
+
+                function showHome() {
+                    viewer.camera.flyTo({
+                        destination: Cesium.Cartesian3.fromDegrees(home.longitude, home.latitude, home.height),
+                        orientation: { heading: 0, pitch: Cesium.Math.toRadians(-90), roll: 0 },
+                        duration: 0.8
+                    });
+                }
+                function zoom(scale) {
+                    var height = viewer.camera.positionCartographic.height;
+                    var target = Math.max(650, Math.min(42000000, height * scale));
+                    var amount = Math.abs(target - height);
+                    if (target < height) viewer.camera.zoomIn(amount);
+                    else viewer.camera.zoomOut(amount);
+                }
+                document.getElementById("zoom-in").addEventListener("click", function () { zoom(0.68); });
+                document.getElementById("zoom-out").addEventListener("click", function () { zoom(1.42); });
+                document.getElementById("home").addEventListener("click", showHome);
+                window.addEventListener("resize", function () {
+                    viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2);
+                    viewer.resize();
+                });
+                showHome();
+                status.textContent = "Imagerie satellite prête · zoomez pour charger le détail";
+                status.classList.add("ready");
+            } catch (error) {
+                console.error("Impossible de charger le globe CesiumJS", error);
+                status.textContent = "Globe indisponible · vérifiez la connexion internet";
+            }
+        })();
+    </script>
+</body>
+</html>
