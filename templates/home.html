@@ -1,30 +1,46 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ .Language }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#091440">
-    <meta name="description" content="Explore Decred’s public peer network on an interactive 3D globe, with node details, network indicators, and daily history.">
-    <link rel="canonical" href="https://decredmap.tech/">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="description" content="{{ .Description }}">
+    <link rel="canonical" href="{{ .Canonical }}">
+    <link rel="alternate" hreflang="fr" href="https://decredmap.tech/">
+    <link rel="alternate" hreflang="en" href="https://decredmap.tech/en">
+    <link rel="alternate" hreflang="x-default" href="https://decredmap.tech/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Decred Mapper">
-    <meta property="og:title" content="Decred Mapper — 3D map of public Decred nodes">
-    <meta property="og:description" content="Explore Decred’s public peer network on an interactive 3D globe, with node details, network indicators, and daily history.">
-    <meta property="og:url" content="https://decredmap.tech/">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:description" content="{{ .Description }}">
+    <meta property="og:url" content="{{ .Canonical }}">
     <meta property="og:image" content="https://decredmap.tech/public/images/decredmap-preview.jpg">
     <meta property="og:image:secure_url" content="https://decredmap.tech/public/images/decredmap-preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1000">
     <meta property="og:image:alt" content="Decred Mapper’s interactive Earth globe with grouped public Decred node markers">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale" content="{{ .Locale }}">
+    <meta property="og:locale:alternate" content="{{ .AlternateLocale }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Decred Mapper — 3D map of public Decred nodes">
-    <meta name="twitter:description" content="Explore Decred’s public peer network on an interactive 3D globe, with node details, network indicators, and daily history.">
+    <meta name="twitter:title" content="{{ .Title }}">
+    <meta name="twitter:description" content="{{ .Description }}">
     <meta name="twitter:image" content="https://decredmap.tech/public/images/decredmap-preview.jpg">
     <meta name="twitter:image:alt" content="Decred Mapper’s interactive Earth globe with grouped public Decred node markers">
-    <title>{{ .AppName }} — Decred Network Observatory</title>
+    <title>{{ .Title }}</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Decred Mapper",
+      "url": "https://decredmap.tech/",
+      "description": "{{ .Description }}",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
@@ -131,14 +147,15 @@
         #map-credits .cesium-widget-credits { position: static !important; background: transparent !important; }
         .cesium-viewer, .cesium-widget, .cesium-widget canvas { background: transparent !important; }
         #globeViz canvas:active { cursor: grabbing; }
-        html, body { width: 100%; height: 100%; overflow: hidden; }
+        html, body { width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
         .shell {
-            position: relative; width: 100%; height: 100vh; height: 100dvh; max-width: none;
-            margin: 0; padding: 0; overflow: hidden;
+            position: relative; width: 100%; min-height: 100vh; max-width: none;
+            margin: 0; padding: 0 0 36px; overflow: visible;
         }
-        .shell > header, .shell > .stats, .shell > .filters, .shell > .map-note, .shell > .content-section { display: none; }
+        .shell > header, .shell > .stats, .shell > .filters, .shell > .map-note,
+        .shell > .content-section:not(.seo-copy) { display: none; }
         .map-frame {
-            position: absolute; z-index: 0; inset: 0; height: 100vh; height: 100dvh;
+            position: relative; z-index: 0; height: 100vh; height: 100dvh;
             border: 0; border-radius: 0; box-shadow: none;
         }
         .map-brand {
@@ -268,6 +285,10 @@
         #detail-count { color: var(--teal); font-size: 1.05rem; }
         #detail-body p { color: var(--muted); font-size: .8rem; }
         .content-section { margin-top: 26px; }
+        .seo-copy { display: block; max-width: 1000px; margin: 30px auto 0; padding: 22px clamp(18px, 4vw, 42px); color: #c9d6e5; line-height: 1.65; }
+        .seo-copy h2 { margin: 0 0 10px; color: var(--text); font-size: 1.2rem; }
+        .seo-copy p { margin: 9px 0 0; }
+        .seo-copy a { color: #70cbeF; text-underline-offset: 3px; }
         .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 12px; }
         .section-heading h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.02em; }
         .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
@@ -338,7 +359,7 @@
         .map-frame .detail { bottom: 46px; }
         @media (max-width: 560px) {
             .shell { padding: 0; }
-            .map-frame { position: absolute; inset: 0; height: 100vh; height: 100dvh; }
+            .map-frame { position: relative; inset: auto; height: 100vh; height: 100dvh; }
             .map-topline { top: 68px; right: 12px; left: auto; }
             .zoom-controls { top: 112px; }
             .map-frame .detail { left: 10px; bottom: 43px; width: min(250px, 42%); padding: 9px 10px; }
@@ -460,7 +481,7 @@
             <span class="brand-divider" aria-hidden="true"></span>
             <div>
                 <p class="eyebrow">NETWORK</p>
-                <h1>Mapper</h1>
+                <h1>Decred Mapper</h1>
                 <p class="map-subtitle" data-i18n="subtitle">Nœuds publics joignables sur le réseau Decred.</p>
             </div>
         </div>
@@ -547,13 +568,29 @@
         <tbody id="rows"></tbody>
         </table></div>
     </section>
+    <section class="content-section panel seo-copy" aria-labelledby="seo-heading">
+        <h2 id="seo-heading" data-i18n="seoHeading">{{ if eq .Language "en" }}3D map of the Decred network and public nodes{{ else }}Carte 3D du réseau Decred et nœuds publics{{ end }}</h2>
+        <p data-i18n="seoIntro">{{ if eq .Language "en" }}Decred Mapper is an interactive map of the Decred peer-to-peer network. It shows public nodes reached by the crawler, estimated geographic distribution, countries, hosting networks, and detected software versions.{{ else }}Decred Mapper est une carte interactive du réseau pair-à-pair Decred. Elle présente les nœuds publics que le crawler a pu joindre, leur répartition géographique estimée, les pays, les réseaux d’hébergement et les versions logicielles détectées.{{ end }}</p>
+        <p data-i18n="seoReachability">{{ if eq .Language "en" }}“Reachable” means a node responded to the crawler’s network check. This does not reveal whether its blockchain is synchronized. Daily observations show the count recorded during each crawl; missing days are not estimated.{{ else }}« Joignable » signifie qu’un nœud a répondu au contrôle réseau du crawler. Cela ne permet pas de savoir si sa blockchain est synchronisée. Les relevés quotidiens montrent le nombre observé lors de chaque collecte; les jours manquants ne sont pas estimés.{{ end }}</p>
+        <p data-i18n="seoGeo">{{ if eq .Language "en" }}Markers are aggregated, and locations are estimated from IP geolocation. They may identify a nearby city or region and do not prove a server’s physical location.{{ else }}Les marqueurs sont agrégés et les emplacements sont estimés à partir de la géolocalisation d’adresses IP. Ils peuvent indiquer une ville ou une région voisine et ne prouvent pas l’emplacement physique d’un serveur.{{ end }}</p>
+        <p><span data-i18n="seoIndependentPrefix">{{ if eq .Language "en" }}This independent community project is a modified version of the{{ else }}Ce projet communautaire indépendant est une version modifiée du{{ end }}</span> <a href="https://github.com/jholdstock/dcrmapper" rel="noopener" data-i18n="seoOriginalLink">{{ if eq .Language "en" }}original Decred Mapper{{ else }}Decred Mapper original{{ end }}</a><span data-i18n="seoIndependentSuffix">{{ if eq .Language "en" }}. Credits and map data sources are provided on the site.{{ else }}. Les crédits et les sources cartographiques sont indiqués sur le site.{{ end }}</span></p>
+    </section>
 </main>
     <script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/";</script>
     <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
     <script>
-        var language = "fr";
+        var language = "{{ .Language }}";
         var translations = {
             fr: {
+                pageTitle: "Decred Mapper — carte 3D des nœuds publics Decred",
+                pageDescription: "Explorez la carte 3D du réseau Decred : nœuds publics joignables, répartition par pays et réseau, versions détectées et historique quotidien.",
+                seoHeading: "Carte 3D du réseau Decred et nœuds publics",
+                seoIntro: "Decred Mapper est une carte interactive du réseau pair-à-pair Decred. Elle présente les nœuds publics que le crawler a pu joindre, leur répartition géographique estimée, les pays, les réseaux d’hébergement et les versions logicielles détectées.",
+                seoReachability: "« Joignable » signifie qu’un nœud a répondu au contrôle réseau du crawler. Cela ne permet pas de savoir si sa blockchain est synchronisée. Les relevés quotidiens montrent le nombre observé lors de chaque collecte; les jours manquants ne sont pas estimés.",
+                seoGeo: "Les marqueurs sont agrégés et les emplacements sont estimés à partir de la géolocalisation d’adresses IP. Ils peuvent indiquer une ville ou une région voisine et ne prouvent pas l’emplacement physique d’un serveur.",
+                seoIndependentPrefix: "Ce projet communautaire indépendant est une version modifiée du",
+                seoOriginalLink: "Decred Mapper original",
+                seoIndependentSuffix: ". Les crédits et les sources cartographiques sont indiqués sur le site.",
                 eyebrow: "Observatoire du réseau", subtitle: "Nœuds publics joignables sur le réseau Decred.",
                 refresh: "Actualisation régulière", lastContact: "Dernier contact réussi", reachable: "Nœuds joignables",
                 located: "Situés sur le globe", countries: "Pays", shown: "Affichés avec les filtres", country: "Pays",
@@ -580,6 +617,15 @@
                 hashRate: "Taux de hachage", miningDifficulty: "Difficulté PoW", dcrPrice: "Prix DCR", hashHint: "Estimation calculée à partir de la difficulté du dernier bloc", metricUnavailable: "indisponible"
             },
             en: {
+                pageTitle: "Decred Mapper — 3D map of public Decred nodes",
+                pageDescription: "Explore the Decred network on a 3D map: reachable public nodes, country and hosting network distribution, detected versions, and daily history.",
+                seoHeading: "3D map of the Decred network and public nodes",
+                seoIntro: "Decred Mapper is an interactive map of the Decred peer-to-peer network. It shows public nodes reached by the crawler, estimated geographic distribution, countries, hosting networks, and detected software versions.",
+                seoReachability: "“Reachable” means a node responded to the crawler’s network check. This does not reveal whether its blockchain is synchronized. Daily observations show the count recorded during each crawl; missing days are not estimated.",
+                seoGeo: "Markers are aggregated, and locations are estimated from IP geolocation. They may identify a nearby city or region and do not prove a server’s physical location.",
+                seoIndependentPrefix: "This independent community project is a modified version of the",
+                seoOriginalLink: "original Decred Mapper",
+                seoIndependentSuffix: ". Credits and map data sources are provided on the site.",
                 eyebrow: "Network observatory", subtitle: "Publicly reachable nodes on the Decred network.",
                 refresh: "Updated regularly", lastContact: "Last successful contact", reachable: "Reachable nodes",
                 located: "Located on the globe", countries: "Countries", shown: "Shown with filters", country: "Country",
@@ -609,6 +655,12 @@
         function t(key) { return translations[language][key] || key; }
         function applyLanguage() {
             document.documentElement.lang = language;
+            document.title = t("pageTitle");
+            document.querySelector('meta[name="description"]').content = t("pageDescription");
+            document.querySelector('meta[property="og:title"]').content = t("pageTitle");
+            document.querySelector('meta[property="og:description"]').content = t("pageDescription");
+            document.querySelector('meta[name="twitter:title"]').content = t("pageTitle");
+            document.querySelector('meta[name="twitter:description"]').content = t("pageDescription");
             document.querySelectorAll("[data-i18n]").forEach(function (element) {
                 element.textContent = t(element.dataset.i18n);
             });
@@ -1367,8 +1419,7 @@
         }
 
         document.getElementById("lang-toggle").addEventListener("click", function () {
-            language = language === "fr" ? "en" : "fr";
-            applyLanguage();
+            window.location.href = language === "fr" ? "/en" : "/";
         });
         document.getElementById("metrics-toggle").addEventListener("click", function () {
             var metrics = document.getElementById("network-metrics");
@@ -1508,6 +1559,7 @@
             if (!row || row.dataset.index == null) return;
             focusPlace(shownPlaces[Number(row.dataset.index)]);
         });
+        applyLanguage();
         load();
         loadHistory();
         loadNetworkMetrics();

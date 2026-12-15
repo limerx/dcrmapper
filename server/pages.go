@@ -24,10 +24,30 @@ func getTheme(c *gin.Context) string {
 }
 
 func homepage(c *gin.Context, publicMode bool) {
+	homepageLanguage(c, publicMode, "fr")
+}
+
+func homepageLanguage(c *gin.Context, publicMode bool, language string) {
 	c.Header("Cache-Control", "no-store")
+	title := "Decred Mapper — carte 3D des nœuds publics Decred"
+	description := "Explorez la carte 3D du réseau Decred : nœuds publics joignables, répartition par pays et réseau, versions détectées et historique quotidien."
+	canonical := canonicalSiteURL + "/"
+	locale, alternateLocale := "fr_FR", "en_US"
+	if language == "en" {
+		title = "Decred Mapper — 3D map of public Decred nodes"
+		description = "Explore the Decred network on a 3D map: reachable public nodes, country and hosting network distribution, detected versions, and daily history."
+		canonical = canonicalSiteURL + "/en"
+		locale, alternateLocale = "en_US", "fr_FR"
+	}
 	c.HTML(http.StatusOK, "home.html", gin.H{
-		"AppName": appName,
-		"PublicMode": publicMode,
+		"AppName":         appName,
+		"PublicMode":      publicMode,
+		"Language":        language,
+		"Title":           title,
+		"Description":     description,
+		"Canonical":       canonical,
+		"Locale":          locale,
+		"AlternateLocale": alternateLocale,
 	})
 }
 

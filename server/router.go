@@ -44,6 +44,8 @@ func newRouter(publicMode bool) *gin.Engine {
 
 	router.Static("/public", "./public/")
 	router.LoadHTMLGlob("templates/*")
+	router.GET("/robots.txt", robotsTxt)
+	router.GET("/sitemap.xml", sitemapXML)
 	router.GET("/globe-preview", earthPreview)
 
 	// The Earth-only preview deliberately does not initialize or query crawler data.
@@ -55,6 +57,7 @@ func newRouter(publicMode bool) *gin.Engine {
 	// Page routes. Les anciennes adresses ouvrent la même interface.
 	page := func(c *gin.Context) { homepage(c, publicMode) }
 	router.GET("/", page)
+	router.GET("/en", func(c *gin.Context) { homepageLanguage(c, publicMode, "en") })
 	router.GET("/all_nodes", page)
 	router.GET("/user_agents", page)
 
