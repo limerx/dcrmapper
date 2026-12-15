@@ -41,4 +41,3 @@ domain and system service for the actual host before publishing.
 
 This project is a modified version of [Jamie Holdstock's dcrmapper](https://github.com/jholdstock/dcrmapper). The crawler and existing Decred Mapper functionality have been retained and extended with a redesigned interface, a 3D globe, network indicators, IP search, and daily node-count history.
 
-No separate open-source license has been added to this repository. Public visibility alone does not grant permission to reuse or redistribute this modified code; contact the maintainers for licensing terms.
