@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800" role="img" aria-labelledby="title desc">
+  <title id="title">Decred Mapper — project preview</title>
+  <desc id="desc">Illustration in Decred colors of a 3D Earth with network nodes, beside the Decred Mapper title.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071326"/><stop offset=".58" stop-color="#091b3d"/><stop offset="1" stop-color="#061020"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#145b87" stop-opacity=".42"/><stop offset="1" stop-color="#145b87" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ocean" cx="35%" cy="30%" r="78%"><stop stop-color="#2b91a5"/><stop offset=".55" stop-color="#11647f"/><stop offset="1" stop-color="#071c3c"/></radialGradient>
+    <linearGradient id="land" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#a8d7a1"/><stop offset=".48" stop-color="#66ae83"/><stop offset="1" stop-color="#257b78"/></linearGradient>
+    <linearGradient id="brand" x1="0" x2="1"><stop stop-color="#2ed6a1"/><stop offset="1" stop-color="#70cbef"/></linearGradient>
+    <radialGradient id="shade" cx="35%" cy="28%" r="75%"><stop offset=".45" stop-color="#00102b" stop-opacity="0"/><stop offset="1" stop-color="#00102b" stop-opacity=".72"/></radialGradient>
+    <clipPath id="earthClip"><circle cx="1010" cy="410" r="292"/></clipPath>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#2b5b8c" stroke-opacity=".18" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1440" height="800" rx="28" fill="url(#bg)"/><rect width="1440" height="800" rx="28" fill="url(#grid)"/>
+  <ellipse cx="1010" cy="410" rx="420" ry="390" fill="url(#halo)"/>
+  <g fill="none" stroke="#1c5384" stroke-opacity=".48"><path d="M0 166h240l54 54h160M1440 205h-164l-48 48h-76M0 660h260l68-68h88M1440 620h-180l-56-56h-68"/><path d="M86 0v92l52 52h84M1310 0v94l-54 52h-75M94 800v-89l48-48h72M1330 800v-90l-53-53h-91"/></g>
+  <g fill="#2ed6a1"><circle cx="240" cy="166" r="3"/><circle cx="454" cy="220" r="3"/><circle cx="1268" cy="205" r="3"/><circle cx="1152" cy="253" r="3"/><circle cx="260" cy="660" r="3"/><circle cx="416" cy="592" r="3"/><circle cx="1260" cy="620" r="3"/><circle cx="1136" cy="564" r="3"/><circle cx="138" cy="144" r="3"/></g>
+  <g transform="translate(104 116)"><rect width="54" height="54" rx="16" fill="#2970ff"/><path d="M15 16h15c9 0 14 5 14 12 0 6-4 10-10 11l11 9H34L18 34h12c4 0 6-2 6-5s-2-5-6-5H15zm24 0 11 9h-9l-7-6zM13 38h9l8 7H20z" fill="#fff"/></g>
+  <text x="178" y="151" fill="#f2f7ff" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700">DECRED</text>
+  <text x="178" y="174" fill="#7f9ab8" font-family="Inter,Arial,sans-serif" font-size="13" letter-spacing="3">NETWORK MAPPER</text>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="104" y="245" width="206" height="34" rx="17" fill="#10294b" stroke="#1c4977"/><circle cx="125" cy="262" r="4" fill="#2ed6a1"/><text x="141" y="267" fill="#a9bdd5" font-size="12" letter-spacing="2.5">COMMUNITY PROJECT</text>
+    <text x="104" y="365" fill="#f4f8ff" font-size="62" font-weight="750">Decred</text><text x="104" y="434" fill="url(#brand)" font-size="62" font-weight="750">Mapper</text>
+    <text x="107" y="486" fill="#aabbd0" font-size="20">A live view of Decred’s public peer network.</text><text x="107" y="522" fill="#8197b2" font-size="16">Explore node locations, network data and daily history.</text>
+    <rect x="104" y="568" width="222" height="48" rx="12" fill="#11294b" stroke="#2a4f79"/><text x="126" y="598" fill="#cfe1f6" font-size="14" font-weight="600">INTERACTIVE 3D GLOBE</text>
+    <rect x="340" y="568" width="176" height="48" rx="12" fill="#11294b" stroke="#2a4f79"/><text x="362" y="598" fill="#cfe1f6" font-size="14" font-weight="600">NODE HISTORY</text>
+  </g>
+  <circle cx="1010" cy="410" r="309" fill="#07101e" stroke="#39a9cf" stroke-opacity=".5" stroke-width="2"/>
+  <g clip-path="url(#earthClip)">
+    <circle cx="1010" cy="410" r="292" fill="url(#ocean)"/>
+    <g fill="url(#land)" stroke="#c6e8ac" stroke-opacity=".16" stroke-width="2">
+      <path d="M850 214 891 185 929 193 942 219 977 225 988 248 966 268 970 291 945 309 928 343 901 354 886 337 861 344 844 326 818 329 800 305 807 278 830 268 826 243z"/>
+      <path d="M917 365 945 356 967 374 975 405 963 429 973 454 956 478 949 515 928 552 910 545 903 512 889 486 897 457 884 436 892 406 881 383z"/>
+      <path d="M1008 224 1033 206 1063 212 1077 231 1108 225 1130 244 1155 241 1178 261 1200 270 1193 294 1168 299 1158 321 1129 326 1115 345 1084 337 1072 313 1045 309 1033 283 1011 276 1000 252z"/>
+      <path d="M1040 345 1077 335 1110 348 1137 371 1144 402 1130 421 1145 449 1127 474 1110 501 1088 514 1072 491 1054 480 1047 451 1028 435 1022 408 1033 384z"/>
+      <path d="M1179 501 1209 489 1238 500 1251 520 1235 538 1208 542 1186 530z"/><path d="M847 187 868 178 888 185 878 199 858 202z"/>
+    </g>
+    <g fill="none" stroke="#b5e3ef" stroke-opacity=".22" stroke-width="1.5"><ellipse cx="1010" cy="410" rx="292" ry="95"/><ellipse cx="1010" cy="410" rx="292" ry="190"/><ellipse cx="1010" cy="410" rx="110" ry="292"/><ellipse cx="1010" cy="410" rx="218" ry="292"/><path d="M718 410h584M742 310h536M742 510h536"/></g>
+    <circle cx="1010" cy="410" r="292" fill="url(#shade)"/>
+    <g fill="#2970ff" stroke="#c1f5ff" stroke-width="2" filter="url(#glow)"><circle cx="875" cy="295" r="7"/><circle cx="900" cy="316" r="5"/><circle cx="930" cy="300" r="6"/><circle cx="1070" cy="308" r="6"/><circle cx="1092" cy="322" r="8"/><circle cx="1115" cy="304" r="5"/><circle cx="1057" cy="340" r="5"/><circle cx="1081" cy="354" r="5"/><circle cx="1142" cy="363" r="6"/><circle cx="1000" cy="386" r="5"/><circle cx="951" cy="296" r="4"/><circle cx="1190" cy="475" r="5"/></g>
+  </g>
+  <circle cx="1010" cy="410" r="292" fill="none" stroke="#74d8e6" stroke-opacity=".55" stroke-width="2"/>
+  <text x="1350" y="752" text-anchor="end" fill="#7189a7" font-family="Inter,Arial,sans-serif" font-size="12">PROJECT PREVIEW · ILLUSTRATION</text>
+</svg>
