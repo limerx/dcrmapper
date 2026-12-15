@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://decredmap.tech/">
-    <img src="docs/mapper-preview.svg" alt="Illustration de Decred Mapper, avec un globe 3D et des nœuds du réseau" width="100%">
+    <img src="docs/decredmap-live.jpg" alt="Capture du site Decred Mapper montrant le globe terrestre 3D, les nœuds et les panneaux de données" width="100%">
   </a>
 </p>
 
@@ -10,7 +10,7 @@
 
 An independent, community-built view of Decred’s public peer network. The live site combines an interactive 3D globe, node and network details, mining indicators, and daily reachable-node history. Locations are approximate and based on IP geolocation.
 
-> The banner above is a project illustration, not a screenshot of live data. The live site is available at [decredmap.tech](https://decredmap.tech/).
+> Screenshot of the live site, captured on 15 December 2026. Node counts and indicators change as the live data refreshes.
 
 ## Features
 
